@@ -474,7 +474,7 @@ exception:
         la      t4, RAM_START
         add     t4, t4, 512
 #endif
-        addi    sp, sp, -5*REGSZ
+        addi    sp, sp, -((5*REGSZ + 15) & -16)
         OP_STOR t0, 0*REGSZ(sp)
         OP_STOR t1, 1*REGSZ(sp)
         OP_STOR t2, 2*REGSZ(sp)
@@ -483,7 +483,7 @@ exception:
         la      a0, msg_exception
         mv      a1, sp
         call    kprintfvec
-        addi    sp, sp, 5*REGSZ
+        addi    sp, sp, ((5*REGSZ + 15) & -16)
 
         OP_LOAD x1,   1*REGSZ(sp)       // ra :: x1
         OP_LOAD x7,   7*REGSZ(sp)       // t2 :: x7
